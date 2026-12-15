@@ -37,6 +37,7 @@ class ClienteServiceTest {
 
         // Arrange
         ClienteRequestDTO dto = new ClienteRequestDTO();
+
         dto.setNome("João da Silva");
         dto.setCpf("12345678900");
         dto.setTelefone("87999999999");
