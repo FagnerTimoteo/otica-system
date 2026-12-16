@@ -1,7 +1,11 @@
 package com.otica.system.controller;
 
 import com.otica.system.DTO.request.ClienteRequestDTO;
+import com.otica.system.DTO.response.ClienteResponseDTO;
+import com.otica.system.mapper.ClienteMapper;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,8 +29,11 @@ public class ClienteController {
 	}
 	
 	@PostMapping
-	public Cliente save(@Valid @RequestBody ClienteRequestDTO requestDTO) {
-		return service.save(requestDTO);
+	public ResponseEntity<ClienteResponseDTO> save(
+			@Valid @RequestBody ClienteRequestDTO requestDTO) {
+
+		Cliente cliente = service.save(requestDTO);
+		return ResponseEntity.status(HttpStatus.CREATED).body(ClienteMapper.toDTO(cliente));
 	}
 	
 	@GetMapping("/{id}")
