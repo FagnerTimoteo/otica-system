@@ -36,14 +36,16 @@ public class ClienteService {
 		repository.deleteById(id);
 	}
 
-	public Cliente updateById(Long id, Cliente cliente) {
-		return repository.findById(id).map( clienteExistente -> {
-			clienteExistente.setNome(cliente.getNome());	
-			clienteExistente.setCpf(cliente.getCpf());
-			clienteExistente.setTelefone(cliente.getTelefone());
-			clienteExistente.setEmail(cliente.getEmail());
-			
-			return repository.save(clienteExistente);
-		}).orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+	public Cliente updateById(Long id, ClienteRequestDTO dto) {
+
+		Cliente clienteExistente = repository.findById(id)
+			.orElseThrow(() -> new RuntimeException("Cliente não encontrado"));
+
+		clienteExistente.setNome(dto.getNome());
+		clienteExistente.setCpf(dto.getCpf());
+		clienteExistente.setTelefone(dto.getTelefone());
+		clienteExistente.setEmail(dto.getEmail());
+
+		return repository.save(clienteExistente);
 	}
 }

@@ -33,21 +33,27 @@ public class ClienteController {
 			@Valid @RequestBody ClienteRequestDTO requestDTO) {
 
 		Cliente cliente = service.save(requestDTO);
+
 		return ResponseEntity.status(HttpStatus.CREATED).body(ClienteMapper.toDTO(cliente));
 	}
 	
 	@GetMapping("/{id}")
-	public Cliente findById(@PathVariable Long id) {
-		return service.findById(id);
+	public ResponseEntity<ClienteResponseDTO> findById(@PathVariable Long id) {
+		Cliente cliente = service.findById(id);
+		return ResponseEntity.ok(ClienteMapper.toDTO(cliente));
 	}
 	
 	@PutMapping("/{id}")
-	public Cliente updateById(@PathVariable Long id, @RequestBody Cliente cliente) {
-		return service.updateById(id, cliente);
+	public ResponseEntity<ClienteResponseDTO> updateById(@PathVariable Long id, @RequestBody ClienteRequestDTO requestDTO) {
+
+		Cliente cliente = service.updateById(id, requestDTO);
+
+		return ResponseEntity.ok(ClienteMapper.toDTO(cliente));
 	}
 	
 	@DeleteMapping("/{id}")
-	public void deletar(@PathVariable Long id) {
+	public ResponseEntity<Object> deletar(@PathVariable Long id) {
 		service.deleteById(id);
+		return ResponseEntity.noContent().build();
 	}
 }
