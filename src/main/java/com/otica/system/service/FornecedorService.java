@@ -31,15 +31,16 @@ public class FornecedorService {
 		repository.deleteById(id);
 	}
 
-	public Fornecedor updateById(Long id, Fornecedor fornecedor) {
-		return repository.findById(id).map( fornecedorExistente -> {
-			fornecedorExistente.setNome(fornecedor.getNome());
-			fornecedorExistente.setTelefone(fornecedor.getTelefone());
-			fornecedorExistente.setEmail(fornecedor.getEmail());
-			//fornecedorExistente.setProdutos(null);
-			
-			return repository.save(fornecedorExistente);
-		}).orElseThrow(() -> new RuntimeException("Fornecedor não encontrado"));
+	public Fornecedor updateById(Long id, FornecedorRequestDTO dto) {
 
+		Fornecedor fornecedorExistente = repository.findById(id)
+			.orElseThrow(() -> new RuntimeException("Fornecedor não encontrado"));
+
+		fornecedorExistente.setNome(dto.getNome());
+		fornecedorExistente.setTelefone(dto.getTelefone());
+		fornecedorExistente.setEmail(dto.getEmail());
+		//fornecedorExistente.setProdutos(null);
+
+		return repository.save(fornecedorExistente);
 	}
 }

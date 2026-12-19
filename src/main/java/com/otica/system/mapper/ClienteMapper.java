@@ -6,15 +6,15 @@ import com.otica.system.model.Cliente;
 public class ClienteMapper {
 
     public static ClienteResponseDTO toDTO(Cliente cliente) {
-        ClienteResponseDTO clienteResponseDTO = new ClienteResponseDTO();
+        ClienteResponseDTO dto = new ClienteResponseDTO();
 
-        clienteResponseDTO.setId(cliente.getId());
-        clienteResponseDTO.setNome(cliente.getNome());
-        clienteResponseDTO.setCpf(cliente.getCpf());
-        clienteResponseDTO.setTelefone(cliente.getTelefone());
-        clienteResponseDTO.setEmail(cliente.getEmail());
-        clienteResponseDTO.setDataCadastro(cliente.getDataCadastro());
+        dto.setId(cliente.getId());
+        dto.setNome(cliente.getNome());
+        dto.setCpf(cliente.getCpf());
+        dto.setTelefone(cliente.getTelefone());
+        dto.setEmail(cliente.getEmail());
+        dto.setDataCadastro(cliente.getDataCadastro());
 
-        return clienteResponseDTO;
+        return dto;
     }
 }

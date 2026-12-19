@@ -1,7 +1,11 @@
 package com.otica.system.controller;
 
 import com.otica.system.DTO.request.FornecedorRequestDTO;
+import com.otica.system.DTO.response.FornecedorResponseDTO;
+import com.otica.system.mapper.FornecedorMapper;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,22 +29,31 @@ public class FornecedorController {
 	}
 	
 	@PostMapping
-	public Fornecedor save(@Valid @RequestBody FornecedorRequestDTO requestDTO) {
-		return service.save(requestDTO);
+	public ResponseEntity<FornecedorResponseDTO> save(
+			@Valid @RequestBody FornecedorRequestDTO requestDTO) {
+
+		Fornecedor fornecedor = service.save(requestDTO);
+
+		return ResponseEntity.status(HttpStatus.CREATED).body(FornecedorMapper.toDTO(fornecedor));
 	}
 	
 	@GetMapping("/{id}")
-	public Fornecedor findById(@PathVariable Long id) {
-		return service.findById(id);
+	public ResponseEntity<FornecedorResponseDTO> findById(@PathVariable Long id) {
+		Fornecedor fornecedor = service.findById(id);
+		return ResponseEntity.ok(FornecedorMapper.toDTO(fornecedor));
 	}
 	
 	@PutMapping("/{id}")
-	public Fornecedor updateById(@PathVariable Long id, @RequestBody Fornecedor fornecedor) {
-		return service.updateById(id, fornecedor);
+	public ResponseEntity<FornecedorResponseDTO> updateById(
+			@PathVariable Long id, @RequestBody FornecedorRequestDTO requestDTO) {
+		Fornecedor fornecedor = service.updateById(id, requestDTO);
+
+		return ResponseEntity.ok(FornecedorMapper.toDTO(fornecedor));
 	}
 	
 	@DeleteMapping("/{id}")
-	public void deletar(@PathVariable Long id) {
+	public ResponseEntity<Object> deletar(@PathVariable Long id) {
 		service.deleteById(id);
+		return ResponseEntity.noContent().build();
 	}
 }
