@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -22,6 +22,6 @@ public class PagamentoResponseDTO {
     private Long pedidoId;
     private TipoPagamento tipo;
     private BigDecimal valor;
-    private Date dataPagamento;
+    private LocalDateTime dataPagamento;
     private StatusPagamento status;
 }

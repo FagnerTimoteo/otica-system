@@ -2,6 +2,8 @@ package com.otica.system.model;
 
 public enum StatusPagamento {
 	PENDENTE,
-	PAGO,
-	CANCELADO
+	APROVADO,
+	RECUSADO,
+	CANCELADO,
+	ESTORNADO
 }
