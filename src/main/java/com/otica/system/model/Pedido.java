@@ -26,20 +26,24 @@ public class Pedido {
 	@JoinColumn(name = "funcionario_id")
 	private Usuario funcionario;
 
-	private LocalDateTime dataPedido;
-
-	@Enumerated(EnumType.STRING)
-	private StatusPedido status;
-
 	@ManyToOne
 	@JoinColumn(name = "receita_id")
 	private Receita receita;
 
+	private LocalDateTime dataCriacao;
+	private LocalDateTime dataConfirmacao;
+	private LocalDateTime dataEntrega;
+
+	private BigDecimal desconto;
+	private BigDecimal valorTotal;
+	private String observacao;
+
+	@Enumerated(EnumType.STRING)
+	private StatusPedido statusOperacional;
+
 	@OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL)
 	private List<ItemPedido> itens = new ArrayList<>();
 
-	@OneToOne(mappedBy = "pedido")
-	private Pagamento pagamento;
-
-	private BigDecimal valorTotal;
+	@OneToMany(mappedBy = "pedido")
+	private List<Pagamento> pagamento = new ArrayList<>();
 }

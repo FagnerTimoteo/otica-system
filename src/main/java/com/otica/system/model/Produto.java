@@ -25,8 +25,11 @@ public class Produto {
     private Long id;
 
     private String nome;
-    private BigDecimal preco;
+    private BigDecimal precoVenda;
+    private BigDecimal precoCusto;
     private Integer quantidadeEstoque;
+    private String sku;
+    private Boolean ativo;
 
     @Enumerated(EnumType.STRING)
     private TipoProduto tipo;

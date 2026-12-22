@@ -25,7 +25,7 @@ public class ProdutoService {
 		Produto produto = new Produto();
 		produto.setFornecedor(fornecedor);
 		produto.setNome(dto.getNome());
-		produto.setPreco(dto.getPreco());
+		produto.setPrecoVenda(dto.getPreco());
 		produto.setQuantidadeEstoque(dto.getQuantidadeEstoque());
 		produto.setTipo(dto.getTipo());
 
@@ -50,7 +50,7 @@ public class ProdutoService {
 				.orElseThrow(() -> new RuntimeException("Fornecedor não encontrado"));
 
 		produtoExistente.setNome(dto.getNome());
-		produtoExistente.setPreco(dto.getPreco());
+		produtoExistente.setPrecoVenda(dto.getPreco());
 		produtoExistente.setQuantidadeEstoque(dto.getQuantidadeEstoque());
 		produtoExistente.setTipo(dto.getTipo());
 		produtoExistente.setFornecedor(fornecedor);

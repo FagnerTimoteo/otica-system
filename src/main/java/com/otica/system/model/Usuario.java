@@ -1,5 +1,6 @@
 package com.otica.system.model;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import jakarta.persistence.Entity;
@@ -23,12 +24,12 @@ public class Usuario {
 	private String nome;
 	private String email;
 	private String senha;
-	
+	private Boolean ativo;
+	private LocalDateTime dataCadastro;
+
 	@Enumerated(EnumType.STRING)
 	private Role role;
-	
-	private Boolean ativo;
-	
+
 	@OneToMany(mappedBy = "funcionario")
 	private List<Pedido> pedidos;
 }

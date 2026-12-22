@@ -69,7 +69,7 @@ public class PedidoService {
 		item.setPedido(pedido);
 		item.setProduto(produto);
 		item.setQuantidade(qtd);
-		item.setPrecoUnitario(produto.getPreco());
+		item.setPrecoUnitario(produto.getPrecoVenda());
 		
 		pedido.getItens().add(item);
 		

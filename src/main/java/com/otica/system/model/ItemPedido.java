@@ -21,6 +21,11 @@ public class ItemPedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private int quantidade;
+    private BigDecimal precoUnitario;
+    private BigDecimal subTotal;
+    private String descricaoProduto;
+
     @JsonIgnore
     @ManyToOne
     @JoinColumn(name = "pedido_id")
@@ -30,8 +35,4 @@ public class ItemPedido {
     @ManyToOne
     @JoinColumn(name = "produto_id")
     private Produto produto;
-
-    private int quantidade;
-
-    private BigDecimal precoUnitario;
 }

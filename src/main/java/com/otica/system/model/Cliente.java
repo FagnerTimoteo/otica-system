@@ -25,6 +25,9 @@ public class Cliente {
     private String nome;
     private String cpf;
     private String telefone;
+    private String email;
+    private Boolean ativo;
+    private LocalDateTime dataCadastro;
 
     @JsonIgnore
     @OneToMany(mappedBy = "cliente")
@@ -32,7 +35,4 @@ public class Cliente {
 
     @OneToMany(mappedBy = "cliente")
     private List<Receita> receitas;
-
-    private String email;
-    private LocalDateTime dataCadastro;
 }

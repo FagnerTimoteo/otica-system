@@ -64,7 +64,7 @@ public class ProdutoServiceTest {
         // Assert
         assertThat(resultado).isNotNull();
         assertThat(resultado.getNome()).isEqualTo("Lente");
-        assertThat(resultado.getPreco()).isEqualTo(BigDecimal.valueOf(300));
+        assertThat(resultado.getPrecoVenda()).isEqualTo(BigDecimal.valueOf(300));
         assertThat(resultado.getQuantidadeEstoque()).isEqualTo(22);
         assertThat(resultado.getTipo()).isEqualTo(TipoProduto.LENTE);
         assertThat(resultado.getFornecedor()).isNotNull();
@@ -128,7 +128,7 @@ public class ProdutoServiceTest {
         Produto produtoExistente = new Produto();
         produtoExistente.setId(id);
         produtoExistente.setNome("Freezel");
-        produtoExistente.setPreco(BigDecimal.valueOf(300));
+        produtoExistente.setPrecoVenda(BigDecimal.valueOf(300));
         produtoExistente.setQuantidadeEstoque(22);
         produtoExistente.setTipo(TipoProduto.LENTE);
 
@@ -161,7 +161,7 @@ public class ProdutoServiceTest {
         assertThat(resultado).isNotNull();
         assertThat(resultado.getId()).isEqualTo(id);
         assertThat(resultado.getNome()).isEqualTo("Lenses");
-        assertThat(resultado.getPreco()).isEqualTo(BigDecimal.valueOf(230));
+        assertThat(resultado.getPrecoVenda()).isEqualTo(BigDecimal.valueOf(230));
         assertThat(resultado.getQuantidadeEstoque()).isEqualTo(12);
         assertThat(resultado.getTipo()).isEqualTo(TipoProduto.ARMACAO);
         assertThat(resultado.getFornecedor()).isNotNull();

@@ -23,6 +23,8 @@ public class Fornecedor {
 	private String nome;
 	private String telefone;
 	private String email;
+	private String documento;
+	private Boolean ativo;
 
 	@JsonIgnore
 	@OneToMany(mappedBy = "fornecedor")

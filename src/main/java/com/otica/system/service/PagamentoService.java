@@ -26,7 +26,7 @@ public class PagamentoService {
 		Pagamento pagamento = new Pagamento();
 
 		pagamento.setPedido(pedido);
-		pagamento.setTipo(dto.getTipo());
+		pagamento.setMetodo(dto.getTipo());
 		pagamento.setValor(dto.getValor());
 		pagamento.setDataPagamento(LocalDateTime.now());
 		pagamento.setStatus(StatusPagamento.PENDENTE);

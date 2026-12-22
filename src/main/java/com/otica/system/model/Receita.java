@@ -1,5 +1,6 @@
 package com.otica.system.model;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Entity;
@@ -24,18 +25,19 @@ public class Receita {
     @JoinColumn(name = "cliente_id")
 	private Cliente cliente;
 	
-	private Double esferaOD;
-	private Double esferaOE;
+	private BigDecimal esferaOD;
+	private BigDecimal esferaOE;
 
-	private Double eixoOD;
-	private Double eixoOE;
+	private BigDecimal eixoOD;
+	private BigDecimal eixoOE;
 
-	private Double cilindroOD;
-	private Double cilindroOE;
+	private BigDecimal cilindroOD;
+	private BigDecimal cilindroOE;
 
-	private Double distanciaPupilar;
-	
-	private String observacoes;
-	
+	private BigDecimal adicaoOD;
+	private BigDecimal adicaoOE;
+
+	private BigDecimal distanciaPupilar;
 	private LocalDateTime dataReceita;
+	private String observacoes;
 }

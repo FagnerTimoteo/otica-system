@@ -27,7 +27,7 @@ public class ProdutoRepositoryTest {
         Produto produto = new Produto();
 
         produto.setNome("Freezel");
-        produto.setPreco(BigDecimal.valueOf(300));
+        produto.setPrecoVenda(BigDecimal.valueOf(300));
         produto.setQuantidadeEstoque(22);
         produto.setTipo(TipoProduto.LENTE);
 
@@ -41,7 +41,7 @@ public class ProdutoRepositoryTest {
         assertThat(produtoSalvo.getId()).isNotNull();
         assertThat(resultado).isPresent();
         assertThat(resultado.get().getNome()).isEqualTo("Freezel");
-        assertThat(resultado.get().getPreco()).isEqualTo(BigDecimal.valueOf(300));
+        assertThat(resultado.get().getPrecoVenda()).isEqualTo(BigDecimal.valueOf(300));
         assertThat(resultado.get().getQuantidadeEstoque()).isEqualTo(22);
         assertThat(resultado.get().getTipo()).isEqualTo(TipoProduto.LENTE);
         assertThat(resultado.get().getFornecedor()).isNull();
