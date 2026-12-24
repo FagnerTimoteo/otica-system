@@ -5,13 +5,15 @@ import com.otica.system.model.Fornecedor;
 
 public class FornecedorMapper {
 
-    public static FornecedorResponseDTO toDTO(Fornecedor entity) {
+    public static FornecedorResponseDTO toDTO(Fornecedor fornecedor) {
         FornecedorResponseDTO dto = new FornecedorResponseDTO();
 
-        dto.setId(entity.getId());
-        dto.setNome(entity.getNome());
-        dto.setTelefone(entity.getTelefone());
-        dto.setEmail(entity.getEmail());
+        dto.setId(fornecedor.getId());
+        dto.setNome(fornecedor.getNome());
+        dto.setTelefone(fornecedor.getTelefone());
+        dto.setEmail(fornecedor.getEmail());
+        dto.setDocumento(fornecedor.getDocumento());
+        dto.setAtivo(fornecedor.getAtivo());
 
         return dto;
     }

@@ -18,4 +18,6 @@ public class FornecedorResponseDTO {
     private String nome;
     private String telefone;
     private String email;
+    private String documento;
+    private Boolean ativo;
 }

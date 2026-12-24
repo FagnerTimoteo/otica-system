@@ -11,7 +11,7 @@ body:
       "preco": 299.90,
       "quantidadeEstoque": 10,
       "tipo": "ARMACAO",
-      "fornecedorId": 1
+      "fornecedorId": {{fornecedorId}}
     }
 scripts:
   - type: afterResponse
@@ -36,9 +36,9 @@ scripts:
         pm.expect(json.nome).to.be.a("string");
       });
 
-      pm.test("Response has preco", function () {
+      pm.test("Response has precoVenda", function () {
         const json = pm.response.json();
-        pm.expect(json).to.have.property("preco");
+        pm.expect(json).to.have.property("precoVenda");
       });
 
       pm.test("Response has quantidadeEstoque", function () {

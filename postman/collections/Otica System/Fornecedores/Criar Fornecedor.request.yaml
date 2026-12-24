@@ -1,24 +1,22 @@
 $kind: http-request
-name: Criar Fornecedor
 method: POST
-url: '{{baseUrl}}/fornecedores'
+url: "{{baseUrl}}/fornecedores"
 headers:
-  - key: Content-Type
-    value: application/json
+  Content-Type: application/json
 body:
   type: json
   content: |-
     {
       "nome": "Ótica Distribuidora Ltda",
       "telefone": "(11) 3333-4444",
-      "email": "contato@distribuidora.com"
+      "email": "contato@distribuidora.com",
+      "documento":"12995056419"
     }
 scripts:
   - type: afterResponse
-    language: text/javascript
     code: |-
-      pm.test("Status 200 OK", function () {
-        pm.response.to.have.status(200);
+      pm.test("Status 201 Created", function () {
+        pm.response.to.have.status(201);
       });
 
       pm.test("Response is JSON", function () {
@@ -41,3 +39,4 @@ scripts:
       if (json && json.id) {
         pm.collectionVariables.set("fornecedorId", json.id);
       }
+    language: text/javascript

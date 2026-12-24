@@ -18,4 +18,7 @@ public class FornecedorRequestDTO {
     @Email
     @NotBlank(message = "Email é obrigatório")
     private String email;
+
+    @NotBlank(message = "CPF/CNPJ é obrigatório")
+    private String documento;
 }

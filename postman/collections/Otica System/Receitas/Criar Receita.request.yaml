@@ -2,19 +2,24 @@ $kind: http-request
 name: Criar Receita
 method: POST
 url: '{{baseUrl}}/receitas'
+order: 1000
 headers:
-  - key: Content-Type
-    value: application/json
+  Content-Type: application/json
 body:
   type: json
   content: |-
     {
+      "cliente": {
+        "id": {{clienteId}}
+      },
       "esferaOD": -2.5,
       "cilindroOD": -0.75,
       "eixoOD": 180,
+      "adicaoOD": 0,
       "esferaOE": -2.0,
       "cilindroOE": -0.50,
       "eixoOE": 175,
+      "adicaoOE": 0,
       "distanciaPupilar": 62.0,
       "observacoes": "Uso contínuo",
       "dataReceita": "2024-01-15T10:00:00"

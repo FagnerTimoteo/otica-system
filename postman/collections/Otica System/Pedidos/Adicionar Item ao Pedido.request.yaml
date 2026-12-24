@@ -1,0 +1,32 @@
+$kind: http-request
+name: Adicionar Item ao Pedido
+method: POST
+url: '{{baseUrl}}/pedidos/{{pedidoId}}/itens?produtoId={{produtoId}}&quantidade=1'
+order: 5000
+queryParams:
+  - key: produtoId
+    value: '{{produtoId}}'
+  - key: quantidade
+    value: '1'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status 200 OK", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Response is JSON", function () {
+        pm.response.to.be.json;
+      });
+
+      pm.test("Response has itens", function () {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property("itens");
+        pm.expect(json.itens).to.be.an("array").that.is.not.empty;
+      });
+
+      pm.test("Response has valorTotal", function () {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property("valorTotal");
+      });

@@ -1,20 +1,17 @@
 $kind: http-request
 name: Atualizar Usuario
-url: "{{baseUrl}}/usuarios/{{usuarioId}}"
 method: PUT
+url: '{{baseUrl}}/usuarios/{{usuarioId}}'
+order: 3000
+headers:
+  Content-Type: application/json
 body:
   type: json
-  content: "{\r
-
-    \  \"nome\": \"Antonio\",\r
-
-    \  \"email\": \"antonio@otica.com\",\r
-
-    \  \"senha\": \"senha1233\",\r
-
-    \  \"role\": \"VENDEDOR\",\r
-
-    \  \"ativo\": false\r
-
-    }"
-order: 1476651957354495
+  content: |-
+    {
+      "nome": "Antonio",
+      "email": "antonio@otica.com",
+      "senha": "senha1233",
+      "role": "VENDEDOR",
+      "ativo": false
+    }

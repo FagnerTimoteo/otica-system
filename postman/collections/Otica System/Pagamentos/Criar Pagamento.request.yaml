@@ -1,21 +1,24 @@
 $kind: http-request
+name: Criar Pagamento
 method: POST
-url: "{{baseUrl}}/pagamentos"
+url: '{{baseUrl}}/pagamentos'
+order: 1000
 headers:
   Content-Type: application/json
 body:
   type: json
   content: |-
     {
-      "pedidoId": 1,
+      "pedidoId": {{pedidoId}},
       "tipo": "CARTAO",
       "valor": 599.90
     }
 scripts:
   - type: afterResponse
+    language: text/javascript
     code: |-
-      pm.test("Status 200 OK", function () {
-        pm.response.to.have.status(200);
+      pm.test("Status 201 Created", function () {
+        pm.response.to.have.status(201);
       });
 
       pm.test("Response is JSON", function () {
@@ -39,13 +42,13 @@ scripts:
         pm.expect(json).to.have.property("valor");
       });
 
-      pm.test("Response has status", function () {
+      pm.test("Response status is PENDENTE", function () {
         const json = pm.response.json();
         pm.expect(json).to.have.property("status");
+        pm.expect(json.status).to.eql("PENDENTE");
       });
 
       const json = pm.response.json();
       if (json && json.id) {
         pm.collectionVariables.set("pagamentoId", json.id);
       }
-    language: text/javascript

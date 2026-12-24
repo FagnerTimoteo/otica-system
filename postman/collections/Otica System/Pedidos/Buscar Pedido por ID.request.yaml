@@ -20,13 +20,13 @@ scripts:
         pm.expect(json.id).to.be.a("number");
       });
 
-      pm.test("Response has status", function () {
+      pm.test("Response has statusOperacional", function () {
         const json = pm.response.json();
-        pm.expect(json).to.have.property("status");
-        pm.expect(json.status).to.be.a("string");
+        pm.expect(json).to.have.property("statusOperacional");
+        pm.expect(json.statusOperacional).to.be.a("string");
       });
 
-      pm.test("Response has preco", function () {
+      pm.test("Response has valorTotal", function () {
         const json = pm.response.json();
-        pm.expect(json).to.have.property("preco");
+        pm.expect(json).to.have.property("valorTotal");
       });

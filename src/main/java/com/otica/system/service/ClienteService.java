@@ -22,6 +22,7 @@ public class ClienteService {
 		cliente.setCpf(dto.getCpf());
 		cliente.setEmail(dto.getEmail());
 		cliente.setTelefone(dto.getTelefone());
+		cliente.setAtivo(true);
 		cliente.setDataCadastro(LocalDateTime.now());
 
 		return repository.save(cliente);

@@ -1,16 +1,18 @@
 $kind: http-request
 name: Atualizar Pedido
-url: "{{baseUrl}}/pedidos/{{pedidoId}}"
 method: PUT
+url: '{{baseUrl}}/pedidos/{{pedidoId}}'
+order: 3000
+headers:
+  Content-Type: application/json
 body:
   type: json
-  content: "{\r
-
-    \  \"dataPedido\": \"2024-01-15T10:00:00\",\r
-
-    \  \"status\": \"PAGO\",\r
-
-    \  \"preco\": 99.90\r
-
-    }"
-order: 2993651336609791
+  content: |-
+    {
+      "dataCriacao": "2024-01-15T10:00:00",
+      "statusOperacional": "PAGO",
+      "receita": {
+        "id": {{receitaId}}
+      },
+      "valorTotal": 99.90
+    }

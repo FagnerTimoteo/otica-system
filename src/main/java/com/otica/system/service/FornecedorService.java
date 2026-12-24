@@ -18,6 +18,8 @@ public class FornecedorService {
 		fornecedor.setNome(dto.getNome());
 		fornecedor.setEmail(dto.getEmail());
 		fornecedor.setTelefone(dto.getTelefone());
+		fornecedor.setDocumento(dto.getDocumento());
+		fornecedor.setAtivo(true);
 
 		return repository.save(fornecedor);
 	}
@@ -39,6 +41,7 @@ public class FornecedorService {
 		fornecedorExistente.setNome(dto.getNome());
 		fornecedorExistente.setTelefone(dto.getTelefone());
 		fornecedorExistente.setEmail(dto.getEmail());
+		fornecedorExistente.setDocumento(dto.getDocumento());
 		//fornecedorExistente.setProdutos(null);
 
 		return repository.save(fornecedorExistente);

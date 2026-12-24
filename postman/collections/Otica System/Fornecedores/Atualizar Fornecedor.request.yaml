@@ -1,16 +1,15 @@
 $kind: http-request
-name: Atualizar Fornecedor
-url: "{{baseUrl}}/fornecedores/{{fornecedorId}}"
 method: PUT
+url: "{{baseUrl}}/fornecedores/{{fornecedorId}}"
+order: 3000
+headers:
+  Content-Type: application/json
 body:
   type: json
-  content: "{\r
-
-    \  \"nome\": \"Ótica Lais Ltda\",\r
-
-    \  \"telefone\": \"(11) 2222-4444\",\r
-
-    \  \"email\": \"fornecedor@distribuidora.com\"\r
-
-    }"
-order: 1605685945040895
+  content: |-
+    {
+      "nome": "Ótica Lais Ltda",
+      "telefone": "(11) 2222-4444",
+      "email": "fornecedor@distribuidora.com",
+      "documento":"12995056418"
+    }

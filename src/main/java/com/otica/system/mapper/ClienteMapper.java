@@ -14,6 +14,7 @@ public class ClienteMapper {
         dto.setTelefone(cliente.getTelefone());
         dto.setEmail(cliente.getEmail());
         dto.setDataCadastro(cliente.getDataCadastro());
+        dto.setAtivo(cliente.getAtivo());
 
         return dto;
     }

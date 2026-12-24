@@ -1,6 +1,8 @@
 $kind: http-request
+name: Criar Pedido
 method: POST
-url: "{{baseUrl}}/pedidos"
+url: '{{baseUrl}}/pedidos'
+order: 1000
 headers:
   Content-Type: application/json
 body:
@@ -8,11 +10,20 @@ body:
   content: |-
     {
       "cliente": {
-        "id": 1
-      }
+        "id": {{clienteId}}
+      },
+      "funcionario": {
+        "id": {{usuarioId}}
+      },
+      "receita": {
+        "id": {{receitaId}}
+      },
+      "desconto": 0,
+      "observacao": "Pedido criado via Postman"
     }
 scripts:
   - type: afterResponse
+    language: text/javascript
     code: |-
       pm.test("Status 200 OK", function () {
         pm.response.to.have.status(200);
@@ -28,19 +39,18 @@ scripts:
         pm.expect(json.id).to.be.a("number");
       });
 
-      pm.test("Response has status", function () {
+      pm.test("Response has statusOperacional ABERTO", function () {
         const json = pm.response.json();
-        pm.expect(json).to.have.property("status");
-        pm.expect(json.status).to.be.a("string");
+        pm.expect(json).to.have.property("statusOperacional");
+        pm.expect(json.statusOperacional).to.eql("ABERTO");
       });
 
-      pm.test("Response has preco", function () {
+      pm.test("Response has valorTotal", function () {
         const json = pm.response.json();
-        pm.expect(json).to.have.property("preco");
+        pm.expect(json).to.have.property("valorTotal");
       });
 
       const json = pm.response.json();
       if (json && json.id) {
         pm.collectionVariables.set("pedidoId", json.id);
       }
-    language: text/javascript

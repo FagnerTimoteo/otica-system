@@ -1,7 +1,0 @@
-$kind: http-request
-url: "{{baseUrl}}/pagamentos/{{pagamentoId}}"
-method: PUT
-body:
-  type: json
-  content: "{\r\n}"
-order: 2609510571048959
