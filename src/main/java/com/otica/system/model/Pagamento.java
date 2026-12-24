@@ -15,9 +15,9 @@ public class Pagamento {
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-	
+
 	@ManyToOne
-    @JoinColumn(name = "pedido_id")
+	@JoinColumn(name = "pedido_id")
 	private Pedido pedido;
 	
 	@Enumerated(EnumType.STRING)

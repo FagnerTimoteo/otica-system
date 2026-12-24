@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 import com.otica.system.model.Pagamento;
 import com.otica.system.repository.PagamentoRepository;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class PagamentoService {
@@ -28,10 +30,14 @@ public class PagamentoService {
 		pagamento.setPedido(pedido);
 		pagamento.setMetodo(dto.getTipo());
 		pagamento.setValor(dto.getValor());
-		pagamento.setDataPagamento(LocalDateTime.now());
+		pagamento.setDataCriacao(LocalDateTime.now());
 		pagamento.setStatus(StatusPagamento.PENDENTE);
 
-		pedido.setPagamento(pagamento);
+		List<Pagamento> pagamentos = new ArrayList<>();
+
+		pagamentos.add(pagamento);
+
+		pedido.setPagamento(pagamentos);
 
 		return pagamentoRepository.save(pagamento);
 	}

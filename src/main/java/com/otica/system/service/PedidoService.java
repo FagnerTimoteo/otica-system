@@ -28,8 +28,8 @@ public class PedidoService {
 				.orElseThrow(() -> new RuntimeException("Cliente não existe"));
 
 		pedido.setCliente(cliente);
-		pedido.setDataPedido(LocalDateTime.now());
-		pedido.setStatus(StatusPedido.ABERTO);
+		pedido.setDataCriacao(LocalDateTime.now());
+		pedido.setStatusOperacional(StatusPedido.ABERTO);
 		pedido.setValorTotal(BigDecimal.ZERO);
 
 		return pedidoRepository.save(pedido);
@@ -43,11 +43,7 @@ public class PedidoService {
 	public void deleteById(Long id) {
 		pedidoRepository.deleteById(id);
 	}
-	
-	public String saveItemPedido(ItemPedido pedido) {
-		return "Salvo";
-	}
-	
+
 	public Pedido adicionarItem(Long pedidoId, Long produtoId, Integer qtd) {
 		
 		Pedido pedido = pedidoRepository.findById(pedidoId)
@@ -97,8 +93,8 @@ public class PedidoService {
 		return pedidoRepository.findById(id).map( pedidoExistente -> {
 			//pedidoExistente.setCliente(null);
 			//pedidoExistente.setFuncionario(null);
-			pedidoExistente.setDataPedido(pedido.getDataPedido());
-			pedidoExistente.setStatus(pedido.getStatus());
+			pedidoExistente.setDataCriacao(pedido.getDataCriacao());
+			pedidoExistente.setStatusOperacional(pedido.getStatusOperacional());
 			pedidoExistente.setReceita(pedido.getReceita());
 			//pedidoExistente.setItens(null);
 			//pedidoExistente.setPagamento(null);

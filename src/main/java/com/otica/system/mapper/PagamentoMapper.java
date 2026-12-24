@@ -12,7 +12,7 @@ public class PagamentoMapper {
         dto.setPedidoId(pagamento.getPedido().getId());
         dto.setTipo(pagamento.getMetodo());
         dto.setValor(pagamento.getValor());
-        dto.setDataPagamento(pagamento.getDataPagamento());
+        dto.setDataPagamento(pagamento.getDataCriacao());
         dto.setStatus(pagamento.getStatus());
 
         return  dto;
