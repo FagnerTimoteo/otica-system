@@ -1,7 +1,6 @@
 $kind: http-request
-name: Atualizar Produto
 method: PUT
-url: '{{baseUrl}}/produtos/{{produtoId}}'
+url: "{{baseUrl}}/produtos/{{produtoId}}"
 order: 3000
 headers:
   Content-Type: application/json
@@ -9,9 +8,11 @@ body:
   type: json
   content: |-
     {
-      "nome": "Lentes Ray-Ban",
-      "preco": 199.90,
-      "quantidadeEstoque": 5,
+      "nome": "Armação Ray-Ban",
+      "precoVenda": 199.90,
+      "precoCusto": 399.90,
+      "quantidadeEstoque": 9,
+      "sku":"34523",
       "tipo": "LENTE",
       "fornecedorId": {{fornecedorId}}
     }

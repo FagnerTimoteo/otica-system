@@ -19,11 +19,17 @@ public class ProdutoRequestDTO {
 
     @NotNull(message="Valor é obrigatório")
     @Positive(message="Valor tem que ser obrigatoriamente positivo.")
-    private BigDecimal preco;
+    private BigDecimal precoVenda;
+
+    @NotNull(message="Valor é obrigatório")
+    @Positive(message="Valor tem que ser obrigatoriamente positivo.")
+    private BigDecimal precoCusto;
 
     @NotNull(message="Quantidade é obrigatório")
     @PositiveOrZero(message = "Quantidade não pode ser negativa")
     private Integer quantidadeEstoque;
+
+    private String sku;
 
     @NotNull(message = "Tipo é obrigatório")
     private TipoProduto tipo;

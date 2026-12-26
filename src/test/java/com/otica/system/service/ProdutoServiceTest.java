@@ -40,7 +40,7 @@ public class ProdutoServiceTest {
         // Arrange
         ProdutoRequestDTO dto = new ProdutoRequestDTO();
         dto.setNome("Lente");
-        dto.setPreco(BigDecimal.valueOf(300));
+        dto.setPrecoVenda(BigDecimal.valueOf(300));
         dto.setQuantidadeEstoque(22);
         dto.setTipo(TipoProduto.LENTE);
 
@@ -140,7 +140,7 @@ public class ProdutoServiceTest {
 
         ProdutoRequestDTO produtoAtualizado = new ProdutoRequestDTO();
         produtoAtualizado.setNome("Lenses");
-        produtoAtualizado.setPreco(BigDecimal.valueOf(230));
+        produtoAtualizado.setPrecoVenda(BigDecimal.valueOf(230));
         produtoAtualizado.setQuantidadeEstoque(12);
         produtoAtualizado.setTipo(TipoProduto.ARMACAO);
         produtoAtualizado.setFornecedorId(fornecedorId);

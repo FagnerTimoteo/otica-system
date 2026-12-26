@@ -8,8 +8,10 @@ body:
   content: |-
     {
       "nome": "Armação Ray-Ban",
-      "preco": 299.90,
+      "precoVenda": 299.90,
+      "precoCusto": 299.90,
       "quantidadeEstoque": 10,
+      "sku":"213123",
       "tipo": "ARMACAO",
       "fornecedorId": {{fornecedorId}}
     }

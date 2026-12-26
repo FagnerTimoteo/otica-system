@@ -1,7 +1,11 @@
 package com.otica.system.controller;
 
 import com.otica.system.DTO.request.ProdutoRequestDTO;
+import com.otica.system.DTO.response.ProdutoResponseDTO;
+import com.otica.system.mapper.ProdutoMapper;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,24 +29,31 @@ public class ProdutoController {
 	}
 	
 	@PostMapping
-	public Produto save(@Valid @RequestBody ProdutoRequestDTO requestDTO) {
-		return service.save(requestDTO);
+	public ResponseEntity<ProdutoResponseDTO> save(
+			@Valid @RequestBody ProdutoRequestDTO requestDTO) {
+		Produto produto = service.save(requestDTO);
+
+		return ResponseEntity.status(HttpStatus.CREATED)
+				.body(ProdutoMapper.toDTO(produto));
 	}
 	
 	@GetMapping("/{id}")
-	public Produto findById(@PathVariable Long id) {
-		return service.findById(id);
+	public ResponseEntity<ProdutoResponseDTO> findById(@PathVariable Long id) {
+		Produto produto = service.findById(id);
+		return ResponseEntity.ok(ProdutoMapper.toDTO(produto));
 	}
 	
 	@PutMapping("/{id}")
-	public Produto updateById(
-			@PathVariable Long id,
-			@Valid @RequestBody ProdutoRequestDTO requestDTO) {
-		return service.updateById(id, requestDTO);
+	public ResponseEntity<ProdutoResponseDTO> updateById(
+			@PathVariable Long id, @Valid @RequestBody ProdutoRequestDTO requestDTO) {
+		Produto produto = service.updateById(id, requestDTO);
+
+		return ResponseEntity.ok(ProdutoMapper.toDTO(produto));
 	}
 	
 	@DeleteMapping("/{id}")
-	public void deletar(@PathVariable Long id) {
+	public ResponseEntity<Object> deletar(@PathVariable Long id) {
 		service.deleteById(id);
+		return ResponseEntity.noContent().build();
 	}
 }
