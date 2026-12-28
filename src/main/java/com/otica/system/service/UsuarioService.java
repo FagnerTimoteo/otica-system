@@ -1,10 +1,13 @@
 package com.otica.system.service;
 
+import com.otica.system.DTO.request.UsuarioRequestDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.otica.system.model.Usuario;
 import com.otica.system.repository.UsuarioRepository;
+
+import java.time.LocalDateTime;
 
 @Service
 public class UsuarioService {
@@ -12,7 +15,17 @@ public class UsuarioService {
 	@Autowired
 	private UsuarioRepository repository;
 	
-	public Usuario save(Usuario usuario) {
+	public Usuario save(UsuarioRequestDTO dto) {
+
+		Usuario usuario = new Usuario();
+
+		usuario.setNome(dto.getNome());
+		usuario.setEmail(dto.getEmail());
+		usuario.setSenha(dto.getSenha());
+		usuario.setAtivo(true);
+		usuario.setDataCadastro(LocalDateTime.now());
+		usuario.setRole(dto.getRole());
+
 		return repository.save(usuario);
 	}
 	
@@ -25,14 +38,11 @@ public class UsuarioService {
 		repository.deleteById(id);
 	}
 
-	public Usuario updateById(Long id, Usuario usuario) {
+	public Usuario updateById(Long id, UsuarioRequestDTO dto) {
 		return repository.findById(id).map( usuarioExistente -> {
-			usuarioExistente.setNome(usuario.getNome());
-			usuarioExistente.setEmail(usuario.getEmail());
-			usuarioExistente.setSenha(usuario.getSenha());
-			usuarioExistente.setRole(usuario.getRole());
-			usuarioExistente.setAtivo(usuario.getAtivo());
-			//usuarioExistente.setPedidos(null);
+			usuarioExistente.setNome(dto.getNome());
+			usuarioExistente.setEmail(dto.getEmail());
+			usuarioExistente.setRole(dto.getRole());
 			
 			return repository.save(usuarioExistente);
 		}).orElseThrow(() -> new RuntimeException("Usuário não encontrado"));

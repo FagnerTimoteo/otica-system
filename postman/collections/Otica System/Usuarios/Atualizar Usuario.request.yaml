@@ -1,7 +1,6 @@
 $kind: http-request
-name: Atualizar Usuario
 method: PUT
-url: '{{baseUrl}}/usuarios/{{usuarioId}}'
+url: "{{baseUrl}}/usuarios/{{usuarioId}}"
 order: 3000
 headers:
   Content-Type: application/json
@@ -11,7 +10,5 @@ body:
     {
       "nome": "Antonio",
       "email": "antonio@otica.com",
-      "senha": "senha1233",
-      "role": "VENDEDOR",
-      "ativo": false
+      "role": "VENDEDOR"
     }
